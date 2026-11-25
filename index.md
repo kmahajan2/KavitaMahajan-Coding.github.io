@@ -5,38 +5,87 @@
 player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-
 in-picture; web-share" allowfullscreen></iframe>
 
-## AI and Emerging Technologies
+## Machine Learning Research
 
-## What emerging technology did you choose? How is AI being used to support this technology?
-I selected Protein Modeling and Drug Discovery. AI is supporting faster discovery of new drugs, the AI models have speeded up the process of identifying the target protein 3D structure. Enzymes in our body are protein which are 1 dimensional amino acid sequence, they become 3 dimensional structure by twisting, bending, folding etc. Drugs are organic molecules that bind to these proteins and help by blocking cells so they are not attacked or by releasing chemicals that help cell fight the disease etc. For drug to bind, the 3 D structure of the target protein needs to be figured out to define drug’s molecular structure for effective binding
-## What previous solutions were being used in place of AI? How has AI replaced or will soon replace these solutions?
-Protein Modeling has been in use for a long time, following three mechanisms were widely used
-## Lists
-- X-ray crystallography – this method uses X-rays sent through crystallized protein structure to map the positions of the atoms
-- Nuclear Magnetic Resonance Spectroscopy – proteins in solution were analyzed and magnetic properties of nuclei measured to define 3D structure
-- Cryo-Electron Microscopy – electron used on frozen protein to capture images
+## Describe how Teachable Machine uses machine learning to come up with solutions to an arbitrary problem
+Teachable machine is a free Google tool that uses pre trained models that are already trained on general images, sound, visuals etc. Instead of creating a model from scratch, users can use supervised learning method to teach model custom features i.e. by providing labeled examples. The model learns by mapping the inputs to the labels provided. With this tool, one does not have to be educated on how to train a model from scratch, this approach opens door to everyone to play, try new ideas, find solutions to specific problems, experiment and much more.
 
-These mechanisms are slow, time and labor intensive. Computers helped make these more efficient, following methods were used which are now even more efficient and faster with AI models and the compute power:
-## Lists
-- Homology modeling – If target protein share similar sequence of a known protein, the known template is used to create the 3D structure of the target
-- Threading – Target sequence is matched with library of known sequences for structural geometry
-- Ab Initio – method of predicting and simulating 3 D structure from scratch using statistical, chemical and thermodynamic laws
-## Briefly describe the type of AI being used for this technology (Machine Learning,Computer Vision, NLP, etc)
-AI models like AlphaFold use deep learning to analyze the amino acid chain and predict the 3D co-ordinates, bypassing the simulation process. Systems like RFDiffusion apply Gen AI starting from scratch and progressively creating brand new protein tailored to target protein. Once the target structure is determined, stable form of this structure is created by using tools like SFM-IF which runs inverse folding to identify the amino acid sequence needed. This is then fed back into AlphaFold for verification. Once all good, the actual DNA sequence is synthesized.
-## How does the use of AI and this technology affect everyday life?
-This is immensely helpful for humanity as it enables faster discovery of drugs that can save lives. The main concern is the same technology can be used to develop bio weapons, harmful drugs/molecules that can severely hurt humanity!
+## What application did you choose to create using Teachable Machine?
+I chose to teach the machine how to recognize Thumb, Index, Middle and Ring finger
 
-# Machine Learning Research Assignment
+## What problem is it intended to solve?
+Thumb, Index, Middle and Ring fingers play foundational role in sign language, many signs for letters and numbers rely on these fingers. Teaching the model to recognize different types of fingers is first step for the model to be trained in sign language. The same learning is also foundational for many video games.
 
-## What is Machine Learning
-Machine learning is a technology that enables a computer to learn patterns from data to predict, recognize objects, identify anomalies, make recommendations etc. without rules explicitly programed. At the heart of this technology is data and mathematical model. Key ingredients for successful use of this technology is clear use case, high quality relevant data and appropriate model. 
-For the use case identified, first step is data gathering and preparation i.e. data cleanse, quality, relevant features, validation rules etc. and defining separate data sets training and evaluation. It is important ethical practices are used for data gathering, data sensitivity rules are applied and laws are followed and the data included does not introduce unintended bias. 
-Next step is selecting the right algorithm(s) and developing the model. This is an iterative process, depending of nature of the data, problem to be solved, desired outcome accuracy, cost etc. many different algorithms are tried and results evaluated to find the right match. 
-Training is next, algorithm uses training data to learn patterns and once trained, we have a model is to use. Different types of training may be used i.e. Supervised, Un Supervised and Reinforcement learning.
-In supervised learning, the raw data is labeled and model learns the relationship between the two to classify, identify the pattern.
-In unsupervised learning, data is not labeled. In this case, if the data is not numerical its first converted to numerical vectors. Then different methods may be applied to identify the pattern i.e. Clustering – data is plotted to define groups of data points and distance from center of the cluster can be used to find potential outliers; Association – frequency may be used as a  measures, if-then logic can be applied if features frequently appear together. Reducing dimensions and simplifying the features to include is another method.
-In Reinforcement learning model starts from blank slate but learns through reward and penalty system which actions will yield better outcome. 
-Evaluation of the model using non training, evaluation and monitoring of model performance in real life and adjustments is integral part of model development
+## Why did you choose to create this application?
+I was curious if the model will be able to recognize Index vs Ring figure since both are closer in make and length. I found the model struggles between middle and Ring finger; it is able to recognize Thumb almost 99% times and a good number of times the Index finger as well. 
 
-## What application of Machine Learning did you discover while researching? How does Machine Learning improve or replace existing solutions? Is the application in development or actively being used by companies/institutions? Describe AT LEAST ONE ethical concern using Machine Learning for this application?
-AlphaFold 2, a machine learning model developed by Google, helps with protein modeling by predicting protein 3D structures from amino acid sequence. This is important in new drug development as it allows us to identify protein structures that can bind well or work effectively with enzymes in human body and develop drugs that would heal. For training these models, a free trusted database called Protein Data Bank is used which is a repository of molecular structures of known proteins. Some of the features used in training include sequencing of amino acids, evolutionary relationship between sequences, distance between amino acids; geometry of amino acids etc. In simple terms, algorithm (s) use distance, sequencing, geometric layout etc. between similar proteins to learn relationships between amino acid sequences and 3D structures and how a protein may fold etc. Many labs and pharmaceutical companies like Eli Lilly use this model. The model is a double-edged sword, while it can be used to develop drugs to help society, it can also be used to develop drugs that harm us.
+## Provide the URL to your application or exported model created using Teachable Machine?
+(https://teachablemachine.withgoogle.com/models/[...])
+Script: 
+<div>Teachable Machine Image Model - p5.js and ml5.js</div>
+<script src="https://cdn.jsdelivr.net/npm/p5@latest/lib/p5.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/p5@latest/lib/addons/p5.dom.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/ml5@latest/dist/ml5.min.js"></script>
+<script type="text/javascript">
+  // Classifier Variable
+  let classifier;
+  // Model URL
+  let imageModelURL = './my_model/';
+  
+  // Video
+  let video;
+  let flippedVideo;
+  // To store the classification
+  let label = "";
+
+  // Load the model first
+  function preload() {
+    classifier = ml5.imageClassifier(imageModelURL + 'model.json');
+  }
+
+  function setup() {
+    createCanvas(320, 260);
+    // Create the video
+    video = createCapture(VIDEO);
+    video.size(320, 240);
+    video.hide();
+
+    flippedVideo = ml5.flipImage(video);
+    // Start classifying
+    classifyVideo();
+  }
+
+  function draw() {
+    background(0);
+    // Draw the video
+    image(flippedVideo, 0, 0);
+
+    // Draw the label
+    fill(255);
+    textSize(16);
+    textAlign(CENTER);
+    text(label, width / 2, height - 4);
+  }
+
+  // Get a prediction for the current video frame
+  function classifyVideo() {
+    flippedVideo = ml5.flipImage(video)
+    classifier.classify(flippedVideo, gotResult);
+    flippedVideo.remove();
+
+  }
+
+  // When we get a result
+  function gotResult(error, results) {
+    // If there is an error
+    if (error) {
+      console.error(error);
+      return;
+    }
+    // The results are in an array ordered by confidence.
+    // console.log(results[0]);
+    label = results[0].label;
+    // Classifiy again!
+    classifyVideo();
+  }
+</script>
