@@ -1,3 +1,9 @@
+---
+layout: post
+author: Kavita Mahajan
+tags: [cscc]
+---
+
 ## Machine Learning Research
 
 ## Describe how Teachable Machine uses machine learning to come up with solutions to an arbitrary problem
