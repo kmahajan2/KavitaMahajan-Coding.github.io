@@ -1,0 +1,31 @@
+---
+layout: post
+author: Kavita Mahajan
+tags: [cscc]
+---
+
+## Neural Language 
+
+## Is ChatGPT using Natural Language Understanding or Natural Language Generation to process your inputs and produce responses? Explain
+ChatGPT uses NLP, a branch of Artificial Intelligence to interpret, process, generate texts etc. in human language. When a user enters a text prompt, the model uses Tokenization software to break the text into smaller chunks called tokens.
+Each token has an ID associated with it. This token ID is used to retrieve the embedding vector associated with the token from the embedding matrix (Embedding matrix is collection of all embedding vectors; during the development of the model, each token is assigned random embedding vector which is adjusted as the model gets trained). 
+The model using Transformer architecture, learns how each token in the input text is related to every other word, and processes the embedding vector based on context and patterns learned during training as it goes through transformation layers and predicts the best response one token at a time
+
+## Do some Googling to find out what Large Language Model (LLM) ChatGPT is built on then state the number of parameters that were used in the model?
+ChatGPT is based on OpenAI’s GPT – Generative Pre-Trained Transformer family of large language model. The model is built on Transformer architecture and uses neural network for processing. OpenAI does not disclose number of parameters for latest modes but model GPT-3 has 175 billion parameters. 
+The newer models have a far more and some estimates widely rumored are the parameters are in trillions
+
+## How would you describe the parameters used in the LLM to a friend
+Parameters in LLM are numerical values the model learns and adjusts during training. There are different types of neural network parameters, examples include Embedding Vector parameters (i.e. embedding weights), transformer weights, bias etc. Each embedding vector is unique to a token 
+and it is associated with a vector which collection of numerical values each assigned to a dimension. The embedding Vector matrix is compilation of all Embedding Vectors.
+Each vector is set of dimensions which is unique to each token id, all tokens have same count of dimensions (the count of dimensions in a model is defined by the model designers). The Parameters in embedding vectors are called Embedding weights and they are numerical values assigned to dimensions. 
+Transformer weights and bias are also randomly assigned by the network, bias is generally assigned 0 value at the start of the training. These are not unique to a token ID.
+At the start of training Embedding weights, transformer weights etc. are assigned random values, randomly assigned and bias is generally assigned 0 value.
+As text is fed to the model and it produces response token, the mathematical calculation i.e. Loss function calculates how well the response matches the output (probability distribution),
+and Backward propagation calculates how changing the parameters will impact the Loss value or error (i.e. its called Gradient). 
+An optimizer function then calculates the new parameter values. This process is repeated thousands, millions of times (depending on the model) where the tweaking of weights and changing of parameter values is done till model becomes more accurate in predicting
+
+##	Research another technology that uses NLP. How does this technology differ from ChatGPT? What are their similarities?
+CoPilot also uses NLP but what their core funcationlity is differs. Copilot is tuned to translate everyday phrasing into workflow type actions i.e. drafting inside a doc, summarizing a meeting, building slides, or completing code inline.
+ChatGPT is generally stronger as an open-ended thinking partner for brainstorming, critiquing, and multi-turn problem solving. Co-pilot connects the LLM to enterprise data to act as productivity tool and support actionable tasks. 
+Under the hood though they both use the same LLM principles including tokenization, embeddings, Transformer neural networks, learned parameters, and token prediction
